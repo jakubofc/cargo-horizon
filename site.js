@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const menu=document.querySelector('.menu-button'), nav=document.querySelector('.navlinks');
-  if(menu&&nav){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('resize',()=>{if(innerWidth>950)close()})}
+  if(menu&&nav){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('resize',()=>{if(innerWidth>1100)close()})}
   const canvas=document.querySelector('#route-map');if(!canvas)return;
   const en=document.documentElement.lang==='en';
   const cities={lodz:{name:'Łódź',lat:51.759,lon:19.456},warsaw:{name:en?'Warsaw':'Warszawa',lat:52.23,lon:21.012},berlin:{name:'Berlin',lat:52.52,lon:13.405},hamburg:{name:'Hamburg',lat:53.55,lon:9.993},prague:{name:en?'Prague':'Praga',lat:50.076,lon:14.438},poznan:{name:'Poznań',lat:52.407,lon:16.926}};
